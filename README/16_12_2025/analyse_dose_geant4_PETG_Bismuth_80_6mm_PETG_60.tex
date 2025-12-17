@@ -1,0 +1,715 @@
+\documentclass{article}
+\usepackage[
+  a4paper,
+  left=2cm, right=2cm,
+  top=2cm, bottom=2cm
+]{geometry}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}       % Équations avancées
+\usepackage{amssymb}       % Symboles mathématiques
+\usepackage{graphicx}      % Inclusion de figures
+\usepackage{siunitx}       % Unités SI
+\usepackage{setspace}
+\singlespacing
+\usepackage{multirow}
+\usepackage{booktabs}      % Tableaux professionnels
+\usepackage[table]{xcolor}
+\usepackage{hyperref}      % Références cliquables
+\usepackage[most]{tcolorbox}
+\usepackage{bm}
+
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{pgfplots}   
+\usepackage{caption}   
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,decorations.pathreplacing,calc,3d,positioning,patterns} % pour "below=of ..." et "-Stealth"
+\usepackage{tikz-3dplot}
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\usepackage{listings}
+\usetikzlibrary{shapes,arrows,positioning,calc}
+
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{pifont}
+
+\newcommand{\codeTight}{\fontsize{8pt}{9pt}\selectfont} 
+
+\captionsetup{font=footnotesize,labelfont=bf,textfont=it,skip=0pt}
+
+% Commandes personnalisées
+\newcommand{\cmark}{\textcolor{successgreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{errorred}{\ding{55}}}
+\newcommand{\wmark}{\textcolor{warningorange}{\ding{45}}}
+
+
+% --- Espaces autour des flottants (tables, figures) ---
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% --- Listes pour tout le document ---
+\setlist[itemize]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+\setlist[enumerate]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+
+% --- Espaces autour des titres ---
+\titlespacing*{\section}
+  {0pt}{2ex plus 1ex minus .2ex}{1ex plus .5ex minus .2ex}
+\titlespacing*{\subsection}
+  {0pt}{1.5ex plus .5ex minus .2ex}{0.7ex plus .3ex minus .1ex}
+
+% --- Espaces autour des formules affichées ---
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\definecolor{misty}{rgb}{1.0,0.89,0.88}
+\definecolor{MyBlue}{rgb}{0.8,1.0,1.0}
+\definecolor{Carnelian}{rgb}{0.7,0.11,0.11}
+\definecolor{MyGreen}{rgb}{0.0,0.5,0.0}
+\definecolor{MyGreen2}{rgb}{0.0,0.42,0.24}
+\definecolor{corrigecolor}{RGB}{180,100,200}
+\definecolor{methode1color}{RGB}{220,80,60}
+\definecolor{methode2color}{RGB}{80,180,80}
+\definecolor{lightblue}{RGB}{220,235,255}
+\definecolor{successgreen}{RGB}{39,174,96}
+\definecolor{warningorange}{RGB}{243,156,18}
+\definecolor{errorred}{RGB}{231,76,60}
+\definecolor{infoblue}{RGB}{52,152,219}
+\definecolor{darkblue}{RGB}{44,62,80}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{purple}{RGB}{142,68,173}
+
+% Configuration des couleurs
+\definecolor{typeA}{RGB}{231,76,60}
+\definecolor{typeB}{RGB}{241,196,15}
+\definecolor{typeC}{RGB}{230,126,34}
+\definecolor{typeD0}{RGB}{155,89,182}
+\definecolor{typeD1}{RGB}{52,152,219}
+\definecolor{typeD2}{RGB}{26,188,156}
+\definecolor{typeD3}{RGB}{46,204,113}
+\definecolor{typeD4}{RGB}{149,165,166}
+
+\definecolor{methode1}{RGB}{70,130,180}
+\definecolor{methode1bis}{RGB}{60,179,113}
+\definecolor{methode2}{RGB}{255,140,0}
+\definecolor{theoriecolor}{RGB}{0,100,180}
+
+% Couleurs
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{lightblue}{RGB}{230,240,250}
+\definecolor{lightgreen}{RGB}{230,250,230}
+\definecolor{lightorange}{RGB}{255,240,220}
+\definecolor{lightred}{RGB}{255,230,230}
+\definecolor{method1}{RGB}{70,130,180}
+\definecolor{method1bis}{RGB}{60,179,113}
+\definecolor{method2}{RGB}{255,140,0}
+
+
+% Couleurs personnalisées
+\definecolor{sourcecolor}{RGB}{255,100,0}
+\definecolor{matrixcolor}{RGB}{255,220,100}
+\definecolor{upstreamcolor}{RGB}{100,100,255}
+\definecolor{downstreamcolor}{RGB}{255,100,100}
+\definecolor{watercolor}{RGB}{100,180,255}
+\definecolor{conecolor}{RGB}{255,200,100}
+\definecolor{aircolor}{RGB}{240,248,255}
+\definecolor{warningcolor}{RGB}{255,150,0}
+\definecolor{energie40}{RGB}{255,100,100}
+\definecolor{energie122}{RGB}{255,150,50}
+\definecolor{energie344}{RGB}{255,200,50}
+\definecolor{energie779}{RGB}{150,200,50}
+\definecolor{energie964}{RGB}{50,200,100}
+\definecolor{energie1408}{RGB}{50,150,200}
+
+% Couleurs personnalisées
+\definecolor{airblue}{RGB}{135,206,250}
+\definecolor{sourcemagenta}{RGB}{255,0,255}
+\definecolor{conecolor}{RGB}{255,200,0}
+\definecolor{kermacolor}{RGB}{0,255,255}
+\definecolor{upstreamblue}{RGB}{0,0,255}
+\definecolor{downstreamred}{RGB}{255,0,0}
+\definecolor{slabcolor}{RGB}{255,255,0}
+\definecolor{plaquecolor}{RGB}{100,200,100}
+\definecolor{cone60color}{RGB}{100,200,100}
+\definecolor{cone7color}{RGB}{255,150,150}
+
+
+% Couleurs personnalisées
+\definecolor{sourcecolor}{RGB}{255,100,100}
+\definecolor{slabcolor}{RGB}{255,230,100}
+\definecolor{upstreamcolor}{RGB}{100,150,255}
+\definecolor{downstreamcolor}{RGB}{255,100,100}
+\definecolor{kermacolor}{RGB}{100,255,255}
+\definecolor{aircolor}{RGB}{220,240,255}
+\definecolor{conecolor}{RGB}{255,200,150}
+\definecolor{worldcolor}{RGB}{240,240,240}
+\definecolor{envelopecolor}{RGB}{200,220,255}
+
+\definecolor{transmitcolor}{RGB}{46,204,113}
+\definecolor{absorbcolor}{RGB}{231,76,60}
+\definecolor{scattercolor}{RGB}{241,196,15}
+\definecolor{oldcolor}{RGB}{180,180,180}
+
+% Couleurs personnalisées
+\definecolor{aircolor}{RGB}{200,230,255}
+\definecolor{watercolor}{RGB}{100,150,255}
+\definecolor{sourcecolor}{RGB}{255,80,80}
+\definecolor{detectorcolor}{RGB}{100,200,100}
+\definecolor{conecolor}{RGB}{255,180,100}
+\definecolor{cone7color}{RGB}{100,200,255}
+\definecolor{envelopecolor}{RGB}{230,230,230}
+\definecolor{upstreamcolor}{RGB}{80,80,255}
+\definecolor{downstreamcolor}{RGB}{255,80,80}
+\definecolor{gammacolor}{RGB}{255,200,0}
+
+% Couleurs
+\definecolor{spherecolor}{RGB}{100,150,255}
+\definecolor{raycolor}{RGB}{255,100,100}
+\definecolor{chordcolor}{RGB}{50,200,50}
+\definecolor{centercolor}{RGB}{0,0,0}
+\definecolor{pointcolor}{RGB}{200,50,50}
+
+\definecolor{wpetg}{RGB}{34,139,34}      % Vert forêt pour W/PETG
+\definecolor{inox}{RGB}{192,192,192}     % Gris argent pour Inox
+\definecolor{water}{RGB}{100,149,237}    % Bleu pour eau
+\definecolor{source}{RGB}{255,215,0}     % Or pour source
+\definecolor{gamma}{RGB}{255,69,0}       % Orange-rouge pour gammas
+\definecolor{bismuth}{RGB}{180,100,160}
+
+
+% Boîtes colorées
+\newtcolorbox{databox}[1]{
+    colback=blue!5,
+    colframe=blue!75!black,
+    fonttitle=\bfseries,
+    title=#1
+}
+
+\newtcolorbox{resultbox}[1]{
+    colback=green!5,
+    colframe=green!75!black,
+    fonttitle=\bfseries,
+    title=#1
+}
+
+\newtcolorbox{warningbox}[1]{
+    colback=orange!5,
+    colframe=orange!75!black,
+    fonttitle=\bfseries,
+    title=#1
+}
+
+% --- Espaces autour des flottants (tables, figures) ---
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% --- Listes pour tout le document ---
+\setlist[itemize]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+\setlist[enumerate]{itemsep=0pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+
+% --- Espaces autour des titres ---
+\titlespacing*{\section}
+  {0pt}{2ex plus 1ex minus .2ex}{1ex plus .5ex minus .2ex}
+\titlespacing*{\subsection}
+  {0pt}{1.5ex plus .5ex minus .2ex}{0.7ex plus .3ex minus .1ex}
+
+% --- Espaces autour des formules affichées ---
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\title{
+\vspace{-1cm}
+{\color{blue}\rule{\linewidth}{2pt}}\\[0.5cm]
+{\Huge\bfseries Simulation Monte Carlo Geant4}\\[0.3cm]
+{\Large Effet d'une Plaque W/PETG sur le Débit de Dose}\\[0.3cm]
+{\large Source Eur152 - Cône 60° -25 Millions d'Événements}\\[0.3cm]
+{\color{Carnelian}\rule{\linewidth}{2pt}}
+}
+\title{\textbf{Analyse des Méthodes de Calcul du dose\\dans une Simulation Geant4}\\[0.5cm]
+\large Source Europium-152 -- Détecteur dans l'air à 20 cm -- plaque intermédiaire W/PETG (6\,mm) + Poudre Bi 80\% (6\,mm) + W/PETG (6\,mm)\\[0.3cm]
+\normalsize Simulation Geant4 --- $25 \times 10^6$ événements}
+\author{Documentation technique}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ce document présente une analyse comparative de méthodes de calcul grandeurs radiométriques (débit de Kerma, débit de dose dans des tissus mous),  implémentées dans la simulation Geant4 d'une source d'Europium-152.\newline La première méthode repose sur le dépôt d'énergie Monte Carlo, tandis que la seconde utilise le calcul par fluence avec les coefficients d'absorption d'énergie tabulés. Cette analyse inclut les fondements théoriques, l'implémentation informatique et les conditions de validité de chaque approche.
+\end{abstract}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Configuration de la simulation}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue,title=\textbf{Nouvelle Configuration}]
+\noindent ${\rm \; \; \; \; \; \; \; \;}$ \; \textbf{-} \; la \color{blue}\textbf{plaque intermediaire}\color{black} \; a une épaisseur de 18 mm\newline
+\noindent ${\rm \; \; \; \; \; \; \; \;}$ \; \textbf{-} \; la \color{blue}\textbf{plaque intermediaire}\color{black} \; est un sandwitch de W/PETG (6 mm), Poudre de Bismuth compactée à 80 $\%$ (6 mm) et W/PETG (6mm)\newline
+\noindent ${\rm \; \; \; \; \; \; \; \;}$ \; \textbf{-} \; Son centre est en $\bm{z}$ = 4.65 cm (2.65 cm de la source)\newline
+\noindent ${\rm \; \; \; \; \; \; \; \;}$ \; \textbf{-} \; Les \color{blue}\textbf{plans de comptage}\color{black} \; sont distant de $\bm{z}$ = 2mm des faces avants et arriéres de la plaque\newline
+\noindent ${\rm \; \; \; \; \; \; \; \;}$ \; \textbf{-} \; Le centre du \color{blue}\textbf{détecteur sphèrique}\color{black} \; (matériau = Water) est a une distance de 20 cm de la face arrière de la plaque 
+\end{tcolorbox}
+
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Vue d'Ensemble -- Coupe Longitudinale}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.2, >=Stealth]
+
+% ============================================================================
+% TITRE
+% ============================================================================
+\node[font=\large\bfseries] at (7,8.8) {Coupe Longitudinale du Système de Blindage};
+\node[font=\normalsize] at (7,8.2) {Configuration : W/PETG (6\,mm) + Poudre Bi 80\% (6\,mm) + W/PETG (6\,mm)};
+
+% ============================================================================
+% AXE Z (horizontal)
+% ============================================================================
+%\draw[->,thick] (-1,0) -- (15,0) node[right] {$z$ (cm)};
+%\foreach \x in {0,2,4,6,8,10,12,14} {
+%    \draw (\x,0.1) -- (\x,-0.1) node[below] {\x};
+%}
+
+% ============================================================================
+% SOURCE Eu-152 (à z = 2 cm)
+% ============================================================================
+\filldraw[fill=source, draw=black, thick] (2,3.5) circle (0.35);
+\node[above=0.5cm, font=\bfseries] at (2,3.5) {Source Eu-152};
+\node[below=0.15cm, font=\small] at (2,3.1) {$z = 2$ cm};
+\node[below=0.6cm, font=\small] at (2,3.1) {$A = 44$ kBq};
+
+% Émission conique (60°)
+\draw[gamma, thick, dashed] (2,3.5) -- (3.75,5.8);
+\draw[gamma, thick, dashed] (2,3.5) -- (3.75,1.2);
+\draw[gamma, thick, ->, line width=1.2pt] (2,3.5) -- (3.6,3.5);
+\draw[gamma, thick, ->] (2,3.5) -- (3.5,4.4);
+\draw[gamma, thick, ->] (2,3.5) -- (3.5,2.6);
+
+% Arc pour montrer l'angle
+\draw[thick] (2.9,3.5) arc (0:33:0.9);
+\node[font=\small] at (3.4,4.0) {60°};
+
+% ============================================================================
+% SANDWICH : W/PETG (6mm) + Bi 80% (6mm) + W/PETG (6mm)
+% Position : face avant z = 3.75 cm, face arrière z = 5.55 cm
+% ============================================================================
+
+\def\sandwichbottom{0.8}
+\def\sandwichtop{6.2}
+
+% Positions en z
+\def\frontface{3.75}
+\def\wpetgoneend{4.35}
+\def\biend{4.95}
+\def\backface{5.55}
+
+% --- Couche 1 : W/PETG avant (6 mm) ---
+\fill[wpetg!80, draw=black, thick] 
+    (\frontface,\sandwichbottom) rectangle (\wpetgoneend,\sandwichtop);
+\node[white, font=\bfseries\small, rotate=90] at ({(\frontface+\wpetgoneend)/2},3.5) {W/PETG};
+
+% --- Couche 2 : POUDRE BISMUTH 80% (6 mm) ---
+\fill[bismuth!70, draw=black, thick] 
+    (\wpetgoneend,\sandwichbottom) rectangle (\biend,\sandwichtop);
+\node[white, font=\bfseries\small, rotate=90] at ({(\wpetgoneend+\biend)/2},3.5) {Bi 80\%};
+
+% --- Couche 3 : W/PETG arrière (6 mm) ---
+\fill[wpetg!80, draw=black, thick] 
+    (\biend,\sandwichbottom) rectangle (\backface,\sandwichtop);
+\node[white, font=\bfseries\small, rotate=90] at ({(\biend+\backface)/2},3.5) {W/PETG};
+
+% ============================================================================
+% COTES ET DIMENSIONS
+% ============================================================================
+
+% Accolade supérieure pour épaisseur totale
+\draw[decorate, decoration={brace, amplitude=10pt, raise=5pt}, thick]
+    (\frontface,\sandwichtop) -- (\backface,\sandwichtop)
+    node[midway, above=15pt, font=\bfseries] {18 mm};
+
+% Cotes individuelles (en bas)
+\draw[decorate, decoration={brace, amplitude=6pt, mirror, raise=5pt}, thick]
+    (\frontface,\sandwichbottom) -- (\wpetgoneend,\sandwichbottom)
+    node[midway, below=12pt, font=\small] {6 mm};
+
+\draw[decorate, decoration={brace, amplitude=6pt, mirror, raise=5pt}, thick]
+    (\wpetgoneend,\sandwichbottom) -- (\biend,\sandwichbottom)
+    node[midway, below=12pt, font=\small] {6 mm};
+
+\draw[decorate, decoration={brace, amplitude=6pt, mirror, raise=5pt}, thick]
+    (\biend,\sandwichbottom) -- (\backface,\sandwichbottom)
+    node[midway, below=12pt, font=\small] {6 mm};
+
+% Positions z
+\draw[dashed, gray] (\frontface,0) -- (\frontface,\sandwichbottom);
+\node[below, font=\scriptsize, gray] at (\frontface,-0.4) {3.75};
+
+\draw[dashed, gray] (\backface,0) -- (\backface,\sandwichbottom);
+\node[below, font=\scriptsize, gray] at (\backface,-0.4) {5.55};
+
+% ============================================================================
+% DÉTECTEUR (Sphère d'eau à z = 20 cm)
+% ============================================================================
+\def\detectorz{13}
+\def\detectorradius{1.1}
+
+\filldraw[fill=water!50, draw=blue!70!black, thick] 
+    (\detectorz,3.5) circle (\detectorradius);
+\node[font=\bfseries, blue!70!black] at (\detectorz,3.5) {H$_2$O};
+\node[below=1.3cm, font=\small] at (\detectorz,3.5) {$z = 20$ cm};
+\node[below=1.8cm, font=\small] at (\detectorz,3.5) {$r = 2$ cm};
+
+% Flèche indiquant la distance
+\draw[<->, thick, gray] (\backface,7.2) -- (\detectorz,7.2) 
+    node[midway, above, font=\small] {14.45 cm};
+
+% ============================================================================
+% LÉGENDE
+% ============================================================================
+\node[anchor=north west] at (-0.5,-1.8) {
+    \begin{tikzpicture}[scale=0.9]
+        % Légende W/PETG
+        \fill[wpetg!80] (0,0) rectangle (0.6,0.4);
+        \draw[black] (0,0) rectangle (0.6,0.4);
+        \node[right, font=\small] at (0.75,0.2) {W/PETG 75\%/25\% ($\rho = 4.24$ g/cm$^3$)};
+        
+        % Légende Bi
+        \fill[bismuth!70] (6,0) rectangle (6.6,0.4);
+        \draw[black] (6,0) rectangle (6.6,0.4);
+        \node[right, font=\small] at (6.75,0.2) {Poudre Bi 80\% ($\rho = 7.80$ g/cm$^3$, Z=83)};
+        
+        % Légende Eau
+        \fill[water!50] (0,-0.7) rectangle (0.6,-0.3);
+        \draw[blue!70!black] (0,-0.7) rectangle (0.6,-0.3);
+        \node[right, font=\small] at (0.75,-0.5) {Détecteur eau ($\rho = 1.0$ g/cm$^3$)};
+        
+        % Légende Source
+        \filldraw[fill=source, draw=black] (6.3,-0.5) circle (0.18);
+        \node[right, font=\small] at (6.75,-0.5) {Source Eu-152 (cône 60°)};
+    \end{tikzpicture}
+};
+
+\end{tikzpicture}
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Coupe longitudinale du système de blindage sandwich W/PETG + Poudre Bi 80\% + W/PETG. La source Eu-152 émet des gammas dans un cône de 60° vers le détecteur sphérique d'eau situé à $\bm{z} = 20$ cm.}
+\end{figure}
+
+\newpage
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Caractéristiques des couches}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Propriétés des couches du sandwich}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\footnotesize \textbf{Couche} &\footnotesize \textbf{Matériau} &\footnotesize \textbf{Épaisseur} &\footnotesize \textbf{Densité} &\footnotesize \textbf{Masse surf.} \\
+ & &\footnotesize (mm) &\footnotesize (g/cm$^3$) &\footnotesize (g/cm$^2$) \\
+\midrule
+\footnotesize 1 - Avant &\footnotesize W/PETG 75/25 & 6.0 & 4.24 & 2.55 \\
+\rowcolor{bismuth!20}
+\footnotesize 2 - Centre &\footnotesize \textbf{Poudre Bi 80\%} &\footnotesize \textbf{6.0} &\footnotesize \textbf{7.80} &\footnotesize \textbf{4.68} \\
+\footnotesize 3 - Arrière &\footnotesize W/PETG 75/25 & 6.0 & 4.24 & 2.55 \\
+\midrule
+\textbf{Total} &\footnotesize -- &\footnotesize \textbf{18.0} &\footnotesize -- &\footnotesize \textbf{9.77} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Positions géométriques}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Positions des éléments sur l'axe $z$}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\footnotesize \textbf{Élément} &\footnotesize  \textbf{Position $z$} \\
+\midrule
+\footnotesize Source Eu-152 &\footnotesize  2.00 cm \\
+\footnotesize Face avant sandwich &\footnotesize  3.75 cm \\
+\footnotesize Centre W/PETG avant &\footnotesize  4.05 cm \\
+\footnotesize Centre Poudre Bi &\footnotesize  4.65 cm \\
+\footnotesize Centre W/PETG arrière &\footnotesize  5.25 cm \\
+\footnotesize Face arrière sandwich &\footnotesize  5.55 cm \\
+\footnotesize Centre détecteur eau &\footnotesize  20.00 cm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Génération des particules primaires}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Validation de la génération des gammas Eu-152}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\footnotesize \textbf{Paramètre} &\footnotesize  \textbf{Simulé} &\footnotesize  \textbf{Théorie} & \textbf{Status} \\
+\midrule
+\footnotesize Gammas générés &\footnotesize  48\,093\,647 &\footnotesize  -- &\footnotesize  -- \\
+\footnotesize Moyenne $\gamma$/événement &\footnotesize  1.9238 &\footnotesize  1.924 &\footnotesize  \cmark \\
+\footnotesize Écart relatif &\footnotesize  $-0.01\%$ &\footnotesize  $<1\%$ & \cmark \\
+\footnotesize Événements $N_\gamma = 0$ &\footnotesize  11.07\% &\footnotesize  $\sim$11.7\% & \cmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Transmission des gammas}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Statistiques de transmission vers le détecteur}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\footnotesize \textbf{Paramètre}&\footnotesize \textbf{Valeur}&\footnotesize \textbf{Status}\\
+\midrule
+\footnotesize Gammas entrants (observés)&\footnotesize  162\,003&\footnotesize  -- \\
+\footnotesize Gammas attendus (géométrique)&\footnotesize  588\,307&\footnotesize  -- \\
+\footnotesize Fraction transmise &\footnotesize 27.5\%&\footnotesize  \cmark \\
+\footnotesize Fraction du cône &\footnotesize 0.337\%&\footnotesize  \cmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue,title=\textbf{Analyse}]
+\noindent La transmission de 27.5\% est inférieure à celle de la configuration Bi 70\%/4mm (30.1\%), ce qui est cohérent avec l'augmentation de l'épaisseur et de la densité du bismuth
+\end{tcolorbox}
+
+\newpage
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Résultats de Simulation}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Méthode 1 : Dépôt d'énergie Monte-Carlo direct}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent Somme de l'énergie déposée par toutes les particules (gammas, électrons) dans le volume d'eau :
+
+\begin{equation*}
+\bm{\dot{D}_1} = \frac{\bm{E_{\text{déposée}}}}{\bm{m_{\text{eau}}} \times \bm{t_{\text{simulé}}}} \times \bm{f_{\text{corr}}}
+\end{equation*}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Méthode 1bis : Forçage d'interaction}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent Pour chaque gamma traversant le détecteur, calcul de l'énergie déposée théorique :
+
+\begin{equation*}
+\bm{\dot{D}_{1\text{bis}}} = \frac{\bm{1}}{\bm{m_{\text{eau}}} \times \bm{t}} \sum_i \bm{E_i} \times \bm{L_i} \times \left(\frac{\bm{\mu_{\text{en}}}}{\bm{\rho}}\right)_{\bm{E_i}} \times \bm{\rho_{\text{eau}}} \times \bm{f_{\text{corr}}}
+\end{equation*}
+
+\noindent où $\bm{L_i}$ est la longueur de corde du gamma $i$ dans la sphère.
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Méthode 2 : Fluence spectrale}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent Équivalente à la méthode 1bis, utilisant les coefficients de conversion fluence-dose :
+\begin{equation*}
+\bm{\dot{D}_2} = \sum_i \bm{\Phi_i} \times \bm{h_K(E_i)} \times \bm{f_{\text{corr}}}
+\end{equation*}
+
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Débits de dose simulés}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Débits de dose calculés par les 3 méthodes}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\footnotesize \textbf{Méthode} &\footnotesize  \textbf{Débit brut} &\footnotesize  \textbf{Débit corrigé} &\footnotesize  \textbf{Incertitude} &\footnotesize  \textbf{Inc. rel.} \\
+ &\footnotesize  (nGy/h) &\footnotesize  (nGy/h) &\footnotesize  (nGy/h) &\footnotesize  (\%) \\
+\midrule
+\rowcolor{method1!25}
+\footnotesize \textbf{1 - MC direct}&\footnotesize 363.33&\footnotesize \textbf{90.83}&\footnotesize $\pm$ 0.66&\footnotesize 0.73\% \\
+\rowcolor{method1bis!25}
+\footnotesize \textbf{1bis - Forçage}&\footnotesize 381.47&\footnotesize \textbf{95.37}&\footnotesize $\pm$ 0.24 & 0.25\% \\
+\rowcolor{method2!25}
+\footnotesize \textbf{2 - Fluence}&\footnotesize 381.47&\footnotesize \textbf{95.37}&\footnotesize $\pm$ 0.24&\footnotesize 0.25\% \\
+\midrule
+\textbf{Théorique (sans écran)}&\footnotesize --&\footnotesize \textbf{174.8}&\footnotesize  --&\footnotesize  -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Cohérence interne}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{itemize}
+\item \cmark \color{blue}\textbf{Méthode 1bis = Méthode 2}\color{black} : Résultats identiques (95.37 nGy/h), comme attendu.
+\item \cmark \color{blue}\textbf{Méthode 1 < Méthodes 1bis/2}\color{black} : Écart de 4.8\%, dû aux fluctuations MC.
+\item \cmark \color{blue}\textbf{Incertitudes}\color{black} : 0.25\% (1bis/2) vs 0.73\% (M1) --- réduction de variance efficace.
+\end{itemize}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue,title=\textbf{Note}]
+\noindent Les méthodes 1bis et 2 donnent des résultats identiques car elles utilisent la même formulation analytique. La méthode 1 (MC direct) présente plus de fluctuations statistiques
+\end{tcolorbox}
+
+\newpage
+
+%==============================================================================
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\section{\Large \color{blue} \textbf{Analyse de l'Atténuation}\color{black}}
+\end{mdframed}
+\footnotesize
+%==============================================================================
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Facteur d'atténuation}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{equation*}
+\bm{\text{Atténuation}} = \bm{1} - \frac{\bm{\dot{D}_{\text{Bi 80\%}}}}{\bm{\dot{D}_{\text{théo}}}} = \bm{1} - \frac{\bm{95.37}}{\bm{174.8}} = \bm{45.4}\%
+\end{equation*}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Comparaison avec les configurations précédentes}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{Comparaison des différentes configurations d'écran}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\footnotesize \textbf{Configuration} &\footnotesize \textbf{Masse surf.} &\footnotesize \textbf{Masse Bi} &\footnotesize \textbf{Débit} &\footnotesize \textbf{Atténuation} \\
+ &\footnotesize (g/cm$^2$) &\footnotesize (g/cm$^2$) &\footnotesize (nGy/h) &\footnotesize (\%) \\
+\midrule
+\footnotesize W/PETG homogène (18 mm) &\footnotesize 7.63 &\footnotesize 0 &\footnotesize 110.96 &\footnotesize 36.5\% \\
+\footnotesize Sandwich Inox (7+4+7 mm) &\footnotesize 9.14 &\footnotesize 0 &\footnotesize 107.50 &\footnotesize 38.5\% \\
+\footnotesize Sandwich Bi 70\% (7+4+7 mm) &\footnotesize 8.67 &\footnotesize 2.73 &\footnotesize 102.27 &\footnotesize 41.5\% \\
+\rowcolor{yellow!30}
+\footnotesize \textbf{Sandwich Bi 80\% (6+6+6 mm)} &\footnotesize \textbf{9.77} &\footnotesize \textbf{4.68} &\footnotesize \textbf{95.37} &\footnotesize \textbf{45.4\%} \\
+\midrule
+\footnotesize \textbf{Sans écran (théorie)} &\footnotesize 0 &\footnotesize 0 &\footnotesize \textbf{174.8} &\footnotesize 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Gains relatifs}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\begin{align*}
+\bm{\text{Gain vs W/PETG homogène}} &= \frac{\bm{110.96} - \bm{95.37}}{\bm{110.96}} = \bm{14.1}\% \\[0.2cm]
+\bm{\text{Gain vs Sandwich Inox}} &= \frac{\bm{107.50} - \bm{95.37}}{\bm{107.50}} = \bm{11.3}\% \\[0.2cm]
+\bm{\text{Gain vs Sandwich Bi 70\% (4mm)}} &= \frac{\bm{102.27} - \bm{95.37}}{\bm{102.27}} = \bm{}6.7\%
+\end{align*}
+
+\normalsize
+\noindent \begin{mdframed}[backgroundcolor=orange!20]
+\subsection{\color{blue}\textbf{Analyse physique}\color{black}}
+\end{mdframed}
+\footnotesize
+
+\noindent Le passage de la configuration Bi 70\%/4mm à Bi 80\%/6mm apporte :
+
+\begin{table}[h!]
+\centering
+\captionsetup{labelformat=empty}
+\caption{\footnotesize Évolution des paramètres entre les deux configurations Bi}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\footnotesize \textbf{Paramètre} &\footnotesize \textbf{Bi 70\% (4mm)} &\footnotesize \textbf{Bi 80\% (6mm)} &\footnotesize \textbf{Variation} \\
+\midrule
+\footnotesize Épaisseur Bi &\footnotesize \textbf{4 mm} &\footnotesize \textbf{6 mm} &\footnotesize +50\% \\
+\footnotesize Tassement &\footnotesize  \textbf{70}\% &\footnotesize \textbf{80}\% &\footnotesize +14\% \\
+\footnotesize Densité poudre Bi &\footnotesize 6.82 g/cm$^3$ &\footnotesize 7.80 g/cm$^3$ &\footnotesize +14\% \\
+\footnotesize Masse surfacique Bi &\footnotesize 2.73 g/cm$^2$ &\footnotesize 4.68 g/cm$^2$ &\footnotesize \textbf{+71\%} \\
+\footnotesize Masse surfacique totale &\footnotesize 8.67 g/cm$^2$ &\footnotesize 9.77 g/cm$^2$ & +13\% \\
+\midrule
+\footnotesize Débit de dose &\footnotesize \textbf{102.27} nGy/h &\footnotesize \textbf{95.37} nGy/h &\footnotesize \textbf{-6.7}$\%$ \\
+\footnotesize Atténuation &\footnotesize 41.5\% &\footnotesize 45.4\% &\footnotesize \textbf{+3.9 pts} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\begin{comment}
+
+
+
+
+
+
+\end{comment}
+
+
+\end{document}

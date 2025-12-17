@@ -1,0 +1,17 @@
+\contentsline {section}{\numberline {1}\Large \color {blue} \textbf {Configuration de la simulation}\color {black}}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}\color {blue}\textbf {Vue d'Ensemble -- Coupe Longitudinale}\color {black}}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}\color {blue}\textbf {Caractéristiques des couches}\color {black}}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}\color {blue}\textbf {Positions géométriques}\color {black}}{4}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}\color {blue}\textbf {Génération des particules primaires}\color {black}}{4}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}\color {blue}\textbf {Transmission des gammas}\color {black}}{4}{subsection.1.5}%
+\contentsline {section}{\numberline {2}\Large \color {blue} \textbf {Résultats de Simulation}\color {black}}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}\color {blue}\textbf {Méthode 1 : Dépôt d'énergie Monte-Carlo direct}\color {black}}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}\color {blue}\textbf {Méthode 1bis : Forçage d'interaction}\color {black}}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}\color {blue}\textbf {Méthode 2 : Fluence spectrale}\color {black}}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}\color {blue}\textbf {Débits de dose simulés}\color {black}}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}\color {blue}\textbf {Cohérence interne}\color {black}}{5}{subsection.2.5}%
+\contentsline {section}{\numberline {3}\Large \color {blue} \textbf {Analyse de l'Atténuation}\color {black}}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}\color {blue}\textbf {Facteur d'atténuation}\color {black}}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}\color {blue}\textbf {Comparaison avec les configurations précédentes}\color {black}}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}\color {blue}\textbf {Gains relatifs}\color {black}}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}\color {blue}\textbf {Analyse physique}\color {black}}{6}{subsection.3.4}%
